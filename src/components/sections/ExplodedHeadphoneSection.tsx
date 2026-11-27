@@ -548,12 +548,12 @@ export const ExplodedHeadphoneSection: React.FC = () => {
       </div>
 
       {/* Bottom Exhibition Progress Bar & Conceptual Visualization Disclosure */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-3.5 z-20 mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 lg:px-14 font-mono-tech text-[10px] text-[#929292]">
-        <div className="flex items-center gap-3">
-          <span className="text-[#F5F5F5] font-semibold tabular-nums">
+      <div className="pointer-events-none absolute inset-x-0 bottom-3.5 z-20 mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-5 lg:px-14 font-mono-tech text-[10px] text-[#929292]">
+        <div className="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+          <span className="text-[#F5F5F5] font-semibold tabular-nums whitespace-nowrap">
             0{activeChapter + 1} / 05
           </span>
-          <div className="w-24 sm:w-32 h-[2px] bg-white/15 overflow-hidden" aria-hidden="true">
+          <div className="w-20 sm:w-32 h-[2px] bg-white/15 overflow-hidden shrink-0" aria-hidden="true">
             <div
               ref={progressFillRef}
               className="h-full w-full bg-[#E31E24] origin-left"
@@ -562,8 +562,8 @@ export const ExplodedHeadphoneSection: React.FC = () => {
           </div>
         </div>
 
-        <span className="tracking-wider uppercase text-right">
-          Conceptual Engineering Visualization
+        <span className="tracking-wider uppercase text-right truncate">
+          Conceptual Visualization
         </span>
       </div>
     </section>
