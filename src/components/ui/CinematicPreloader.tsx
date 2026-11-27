@@ -131,7 +131,7 @@ export const CinematicPreloader: React.FC<CinematicPreloaderProps> = ({ onComple
     };
   }, [visible]);
 
-  const previewHeadphone = HERO_FRAMES[0] ?? BOAT_CATALOG[0]?.image ?? '';
+  const previewHeadphone = BOAT_CATALOG[0]?.image ?? '';
 
   return (
     <AnimatePresence>

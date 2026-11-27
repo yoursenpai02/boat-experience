@@ -57,7 +57,7 @@ const CHAPTERS: HeroChapter[] = [
     headlineBottom: 'YOUR FREQUENCY.',
     accentBottom: true,
     ctaLabel: 'DISCOVER MORE',
-    ctaHref: '#products',
+    ctaHref: '#inside-the-sound',
   },
 ];
 
@@ -308,7 +308,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
               initial={{ y: '100%' }}
               animate={{ y: '0%' }}
               transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
-              className="block text-[clamp(2rem,4.4vw,4rem)]"
+              className="block text-[clamp(1.85rem,3.5vw,3.3rem)]"
             >
               {chapter.headlineTop}
             </motion.span>
@@ -318,7 +318,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
               initial={{ y: '100%' }}
               animate={{ y: '0%' }}
               transition={{ duration: 0.48, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className={`block text-[clamp(2rem,4.4vw,4rem)] ${
+              className={`block text-[clamp(1.85rem,3.5vw,3.3rem)] ${
                 chapter.accentBottom ? 'text-[#E31E24]' : 'text-outline-white'
               }`}
             >
@@ -371,23 +371,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
     >
       {/* Desktop Layout (lg+): Full-stage centered pure-black canvas with non-overlapping flank chapters */}
       <div className="hidden lg:block relative h-full w-full bg-[#000000]">
-        <canvas
-          ref={desktopCanvasRef}
-          aria-label="Interactive scroll-controlled 3D showcase of boAt wireless over-ear headphones"
-          className="absolute inset-0 h-full w-full block"
-        />
-
-        {/* Subtle outer black edge mask to ensure seamless integration with pure #000000 canvas */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#000000] to-transparent"
-        />
+          className="absolute inset-0 h-full w-full"
+          style={{
+            WebkitMaskImage:
+              'radial-gradient(ellipse 88% 88% at 50% 50%, #000000 72%, transparent 99%)',
+            maskImage:
+              'radial-gradient(ellipse 88% 88% at 50% 50%, #000000 72%, transparent 99%)',
+          }}
+        >
+          <canvas
+            ref={desktopCanvasRef}
+            aria-label="Interactive scroll-controlled 3D showcase of boAt wireless over-ear headphones"
+            className="h-full w-full block"
+          />
+        </div>
 
         {/* Synchronized Left / Right Narrative Stage (Never overlaps center headphone) */}
-        <div className="relative z-20 mx-auto h-full max-w-[1440px] px-10 xl:px-14 pointer-events-none">
+        <div className="relative z-20 mx-auto h-full max-w-[1440px] px-8 xl:px-14 pointer-events-none">
           <div className="h-full flex items-center justify-between">
             {/* Left Flank: Chapters 01 & 03 */}
-            <div className="w-[min(370px,30vw)] pointer-events-auto">
+            <div className="w-[min(320px,24vw)] pointer-events-auto">
               <AnimatePresence mode="wait">
                 {currentChapter.align === 'left' &&
                   renderChapterContent(currentChapter, 'left')}
@@ -395,7 +399,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
             </div>
 
             {/* Right Flank: Chapters 02 & 04 */}
-            <div className="w-[min(370px,30vw)] flex justify-end pointer-events-auto">
+            <div className="w-[min(320px,24vw)] flex justify-end pointer-events-auto">
               <AnimatePresence mode="wait">
                 {currentChapter.align === 'right' &&
                   renderChapterContent(currentChapter, 'right')}
@@ -406,12 +410,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ ready = true }) => {
       </div>
 
       {/* Mobile / Tablet Layout (< lg): Dedicated non-overlapping headphone band + below-product story */}
-      <div className="flex lg:hidden h-full w-full flex-col justify-between bg-[#000000] pt-18 pb-10 px-5">
-        <div className="relative flex-1 min-h-[240px] w-full flex items-center justify-center">
+      <div className="flex lg:hidden h-full w-full flex-col justify-between bg-[#000000] pt-16 pb-10 px-4">
+        <div
+          className="relative flex-1 min-h-[260px] w-full flex items-center justify-center overflow-hidden"
+          style={{
+            WebkitMaskImage:
+              'radial-gradient(ellipse 82% 84% at 50% 50%, #000000 62%, transparent 98%)',
+            maskImage:
+              'radial-gradient(ellipse 82% 84% at 50% 50%, #000000 62%, transparent 98%)',
+          }}
+        >
           <canvas
             ref={mobileCanvasRef}
             aria-label="Interactive scroll-controlled 3D showcase of boAt wireless over-ear headphones"
-            className="h-full w-full block"
+            className="h-full w-full scale-[1.08] block"
           />
         </div>
 

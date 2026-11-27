@@ -11,12 +11,12 @@ const MIME_TYPES: Record<string, string> = {
   '.jpeg': 'image/jpeg',
 };
 
-function scanFramesDirectory(rootDir: string): string[] {
-  const framesDir = path.resolve(rootDir, 'frames');
-  if (!fs.existsSync(framesDir)) return [];
+function scanSequenceDirectory(rootDir: string, folderName: string): string[] {
+  const dir = path.resolve(rootDir, folderName);
+  if (!fs.existsSync(dir)) return [];
 
   const entries = fs
-    .readdirSync(framesDir, { withFileTypes: true })
+    .readdirSync(dir, { withFileTypes: true })
     .filter((d) => d.isFile() && /\.(webp|png|jpe?g)$/i.test(d.name))
     .map((d) => d.name)
     .sort((a, b) => {
@@ -28,51 +28,62 @@ function scanFramesDirectory(rootDir: string): string[] {
       return a.localeCompare(b, undefined, { numeric: true });
     });
 
-  return entries.map((name) => `./frames/${name}`);
+  return entries.map((name) => `./${folderName}/${name}`);
 }
 
-function heroFramesPlugin(): Plugin {
-  const virtualId = 'virtual:hero-frames';
-  const resolvedVirtualId = `\0${virtualId}`;
+function sequenceFramesPlugin(): Plugin {
+  const sequences: Record<string, string> = {
+    'virtual:hero-frames': 'frames',
+    'virtual:exploded-frames': 'frames_60fps',
+  };
   let rootDir = process.cwd();
   let outDir = 'dist';
 
   return {
-    name: 'boat-hero-frames-sequence',
+    name: 'boat-sequence-frames',
     configResolved(config) {
       rootDir = config.root;
       outDir = config.build.outDir;
     },
     resolveId(id) {
-      if (id === virtualId) return resolvedVirtualId;
+      if (id in sequences) return `\0${id}`;
       return null;
     },
     load(id) {
-      if (id === resolvedVirtualId) {
-        const frames = scanFramesDirectory(rootDir);
-        return `export const HERO_FRAMES = ${JSON.stringify(frames)};\n`;
+      for (const [virtualId, folderName] of Object.entries(sequences)) {
+        if (id === `\0${virtualId}`) {
+          const list = scanSequenceDirectory(rootDir, folderName);
+          const exportName = virtualId === 'virtual:hero-frames' ? 'HERO_FRAMES' : 'EXPLODED_FRAMES';
+          return `export const ${exportName} = ${JSON.stringify(list)};\n`;
+        }
       }
       return null;
     },
     configureServer(server) {
-      server.middlewares.use('/frames', (req, res, next) => {
-        const rel = decodeURIComponent((req.url || '/').split('?')[0]).replace(/^\/+/, '');
-        if (!rel) return next();
-        const filePath = path.resolve(rootDir, 'frames', rel);
-        if (!filePath.startsWith(path.resolve(rootDir, 'frames')) || !fs.existsSync(filePath)) {
-          return next();
-        }
-        const ext = path.extname(filePath).toLowerCase();
-        res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
-        res.setHeader('Cache-Control', 'public, max-age=3600');
-        fs.createReadStream(filePath).pipe(res);
-      });
+      for (const folderName of Object.values(sequences)) {
+        const prefix = `/${folderName}`;
+        server.middlewares.use(prefix, (req, res, next) => {
+          const rel = decodeURIComponent((req.url || '/').split('?')[0]).replace(/^\/+/, '');
+          if (!rel) return next();
+          const baseFolder = path.resolve(rootDir, folderName);
+          const filePath = path.resolve(baseFolder, rel);
+          if (!filePath.startsWith(baseFolder) || !fs.existsSync(filePath)) {
+            return next();
+          }
+          const ext = path.extname(filePath).toLowerCase();
+          res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+          res.setHeader('Cache-Control', 'public, max-age=3600');
+          fs.createReadStream(filePath).pipe(res);
+        });
+      }
     },
     closeBundle() {
-      const srcFramesDir = path.resolve(rootDir, 'frames');
-      const destFramesDir = path.resolve(rootDir, outDir, 'frames');
-      if (fs.existsSync(srcFramesDir)) {
-        fs.cpSync(srcFramesDir, destFramesDir, { recursive: true, force: true });
+      for (const folderName of Object.values(sequences)) {
+        const srcDir = path.resolve(rootDir, folderName);
+        const destDir = path.resolve(rootDir, outDir, folderName);
+        if (fs.existsSync(srcDir)) {
+          fs.cpSync(srcDir, destDir, { recursive: true, force: true });
+        }
       }
     },
   };
@@ -80,7 +91,7 @@ function heroFramesPlugin(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss(), heroFramesPlugin()],
+  plugins: [react(), tailwindcss(), sequenceFramesPlugin()],
   build: {
     rollupOptions: {
       output: {

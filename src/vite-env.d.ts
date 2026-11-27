@@ -4,6 +4,10 @@ declare module 'virtual:hero-frames' {
   export const HERO_FRAMES: string[];
 }
 
+declare module 'virtual:exploded-frames' {
+  export const EXPLODED_FRAMES: string[];
+}
+
 declare module 'lucide-react' {
   import type { ForwardRefExoticComponent, RefAttributes, SVGProps } from 'react';
   export interface LucideProps extends SVGProps<SVGSVGElement> {

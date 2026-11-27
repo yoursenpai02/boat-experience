@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { StoreProvider, useStore } from './context/StoreContext';
 import { Navbar } from './components/layout/Navbar';
 import { HeroSection } from './components/sections/HeroSection';
+import { ExplodedHeadphoneSection } from './components/sections/ExplodedHeadphoneSection';
 import { ProductStorySection } from './components/sections/ProductStorySection';
 import { ProductUniverseSection } from './components/sections/ProductUniverseSection';
 import { SoundLabSection } from './components/sections/SoundLabSection';
@@ -19,6 +20,7 @@ import { CustomCursor } from './components/ui/CustomCursor';
 
 const OBSERVED_SECTION_IDS = [
   'home',
+  'inside-the-sound',
   'technology',
   'products',
   'sound-lab',
@@ -91,6 +93,7 @@ export function App() {
 
       <main id="main-content" data-preloader-done={preloaderDone}>
         <HeroSection ready={preloaderDone} />
+        <ExplodedHeadphoneSection />
         <ProductStorySection />
         <ProductUniverseSection />
         <SoundLabSection />
