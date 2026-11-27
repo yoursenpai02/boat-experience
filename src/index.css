@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", Impact, sans-serif;
+  --font-heading: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-boat-red: #E31E24;
+  --color-boat-crimson: #B81419;
+  --color-boat-black: #080808;
+  --color-boat-obsidian: #101010;
+  --color-boat-charcoal: #181818;
+  --color-boat-white: #FFFFFF;
+  --color-boat-editorial: #F5F5F5;
+  --color-boat-silver: #A1A1AA;
+}
+
+@layer base {
+  html {
+    background-color: #080808;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E31E24;
+    outline-offset: 3px;
+  }
+}
+
+/* Custom desktop cursor hides OS pointer on general surfaces while preserving inputs/sliders */
+html.custom-cursor-ready,
+html.custom-cursor-ready body,
+html.custom-cursor-ready a,
+html.custom-cursor-ready button,
+html.custom-cursor-ready [role="button"],
+html.custom-cursor-ready [role="tab"] {
+  cursor: none !important;
+}
+
+html.custom-cursor-ready input[type="text"],
+html.custom-cursor-ready input[type="email"],
+html.custom-cursor-ready input[type="search"],
+html.custom-cursor-ready textarea,
+html.custom-cursor-ready select,
+html.custom-cursor-ready [data-cursor="native"] {
+  cursor: text !important;
+}
+
+html.custom-cursor-ready input[type="range"] {
+  cursor: pointer !important;
+}
+
+/* Tactile Secondary Border & Sweep Button Accent */
+.btn-secondary-sweep {
+  position: relative;
+  overflow: hidden;
+  transition: color 220ms ease, border-color 220ms ease, transform 150ms ease;
+}
+
+.btn-secondary-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0.08;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-secondary-sweep:hover::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.btn-secondary-sweep:active {
+  transform: scale(0.97);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.015em;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.52);
+}
+
+.text-outline-red {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(227, 30, 36, 0.72);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E31E24;
+}
+
+/* Precision studio fader styling for Sound Lab */
+input[type="range"].studio-fader {
+  -webkit-appearance: slider-vertical;
+  appearance: slider-vertical;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 28px;
+  height: 126px;
+  background: transparent;
+  cursor: ns-resize;
+  accent-color: #E31E24;
+}
+
+input[type="range"].eq-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].eq-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #27272A;
+  border-radius: 2px;
+}
+
+input[type="range"].eq-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: #E31E24;
+  border: 2px solid #FFFFFF;
+  margin-top: -6px;
+  box-shadow: 0 2px 10px rgba(227, 30, 36, 0.45);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].eq-slider:hover::-webkit-slider-thumb,
+input[type="range"].eq-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+
+input[type="range"].eq-slider::-moz-range-track {
+  height: 4px;
+  background: #27272A;
+  border-radius: 2px;
+}
+
+input[type="range"].eq-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: #E31E24;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 10px rgba(227, 30, 36, 0.45);
+}
+
+@keyframes acoustic-pulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.85;
+  }
+}
+
+.animate-acoustic-ring {
+  animation: acoustic-pulse 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-acoustic-ring {
+    animation: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
